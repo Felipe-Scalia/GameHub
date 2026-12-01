@@ -240,21 +240,27 @@ async function carregarCatalogo(reiniciar = false) {
     guardarJogos(jogos);
     adicionarCartoes(listaJogos, jogos);
 
-    const quantidade = Number(dados.count) || 0;
-    contadorJogos.textContent =
-      `${quantidade.toLocaleString("pt-BR")} resultados`;
+  const quantidade =
+    listaJogos.querySelectorAll(".col").length;
+  
+  contadorJogos.textContent = "Catálogo filtrado";
 
     proximaPagina = dados.next;
     paginaAtual++;
 
-    if (jogos.length === 0 && paginaAtual === 2) {
+    if (jogos.length === 0 && proximaPagina) {
+      configurarMensagem(
+      mensagemCatalogo,
+      "Nenhum jogo disponível nesta página. Carregue mais resultados."
+      );
+    } else if (jogos.length === 0 && paginaAtual === 2) {
       configurarMensagem(
         mensagemCatalogo,
         "Nenhum jogo encontrado. Experimente outros filtros."
       );
-    } else {
-      configurarMensagem(mensagemCatalogo, "", false);
-    }
+  } else {
+    configurarMensagem(mensagemCatalogo, "", false);
+  }
 
     botaoMais.hidden = !proximaPagina;
   } catch (erro) {

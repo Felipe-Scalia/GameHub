@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Entrar | GameHub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="pagina-login">
+
+  <a class="pular-conteudo" href="#conteudo">
+    Pular para o conteúdo
+  </a>
+
+  <header class="cabecalho">
+    <nav class="container navegacao navegacao-login"
+      aria-label="Menu principal">
+
+      <a href="index.html" class="marca"
+        aria-label="GameHub, início">
+
+        <span class="marca-icone" aria-hidden="true">✦</span>
+        Game<span>Hub</span>
+      </a>
+
+      <div class="acoes-menu">
+
+        <button id="diminuirFonte"
+          class="botao-icone"
+          type="button"
+          aria-label="Diminuir tamanho da fonte">
+          A−
+        </button>
+
+        <button id="aumentarFonte"
+          class="botao-icone"
+          type="button"
+          aria-label="Aumentar tamanho da fonte">
+          A+
+        </button>
+
+        <button id="altoContraste"
+          class="botao-icone"
+          type="button"
+          aria-pressed="false"
+          aria-label="Alternar alto contraste">
+          ◐
+        </button>
+
+        <button id="botaoTema"
+          class="botao-icone"
+          type="button"
+          aria-label="Alternar tema">
+          ☀
+        </button>
+
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo" class="area-login">
+
+    <section class="cartao-login"
+      aria-labelledby="tituloLogin">
+
+      <div class="cabecalho-login">
+
+        <div class="icone-login" aria-hidden="true">
+          🎮
+        </div>
+
+        <span class="subtitulo">
+          SEU UNIVERSO GAMER
+        </span>
+
+        <h1 id="tituloLogin">
+          Bem-vindo de volta!
+        </h1>
+
+        <p>
+          Entre na sua conta e explore
+          o universo dos jogos.
+        </p>
+
+      </div>
+
+      <form id="formLogin" autocomplete="off">
+
+        <div class="campo-login">
+          <label for="email">E-mail</label>
+
+          <input
+            type="email"
+            id="email"
+            placeholder="seuemail@exemplo.com"
+            required>
+        </div>
+
+        <div class="campo-login">
+          <label for="senha">Senha</label>
+
+          <div class="campo-senha">
+
+            <input
+              type="password"
+              id="senha"
+              placeholder="Digite sua senha"
+              autocomplete="off"
+              minlength="6"
+              required>
+
+            <button
+              type="button"
+              id="mostrarSenha"
+              class="mostrar-senha"
+              aria-controls="senha"
+              aria-pressed="false">
+              Mostrar
+            </button>
+
+          </div>
+        </div>
+
+        <label class="lembrar-login">
+          <input type="checkbox" id="lembrar">
+          Lembrar de mim
+        </label>
+
+        <button
+          type="submit"
+          class="botao-principal botao-login">
+          Entrar
+        </button>
+
+        <p id="retornoLogin"
+          class="retorno-login"
+          role="status"
+          aria-live="polite"></p>
+
+      </form>
+
+      <div class="rodape-login">
+
+        <p>
+          Página demonstrativa.
+          Não utilize suas credenciais reais.
+        </p>
+
+        <a href="index.html">
+          ← Voltar ao GameHub
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer-login">
+    © <span id="anoAtual"></span> GameHub.
+    Projeto acadêmico.
+  </footer>
+
+  <script src="js/login.js"></script>
+
+</body>
+</html>

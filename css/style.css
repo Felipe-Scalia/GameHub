@@ -646,3 +646,249 @@ select option { background: var(--cartao); color: var(--texto); }
     animation-duration: .01ms !important;
   }
 }
+
+/* ========================================
+   PÁGINA DE LOGIN
+======================================== */
+
+.links-menu .link-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  border-radius: 9px;
+  background: var(--roxo);
+  color: #FFFFFF;
+  font-weight: 700;
+  transition: background .2s;
+}
+
+.links-menu .link-login:hover {
+  background: #5B21B6;
+  color: #FFFFFF;
+}
+
+.pagina-login {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.area-login {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(124, 58, 237, .15),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at bottom right,
+      rgba(34, 211, 238, .08),
+      transparent 45%
+    ),
+    var(--fundo);
+}
+
+.cartao-login {
+  width: 100%;
+  max-width: 460px;
+  padding: 38px;
+  border: 1px solid var(--borda);
+  border-radius: 24px;
+  background: var(--cartao);
+  box-shadow: 0 20px 60px var(--sombra);
+}
+
+.cabecalho-login {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.icone-login {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  background: var(--roxo);
+  border-radius: 18px;
+  font-size: 1.8rem;
+}
+
+.cabecalho-login h1 {
+  margin: 12px 0;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--texto);
+}
+
+.cabecalho-login p {
+  color: var(--secundario);
+  font-size: .9rem;
+  margin: 0;
+}
+
+.campo-login {
+  margin-bottom: 20px;
+}
+
+.campo-login label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--texto);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.campo-login input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  background: var(--superficie);
+  color: var(--texto);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+}
+
+.campo-login input::placeholder {
+  color: var(--secundario);
+  opacity: .8;
+}
+
+.campo-login input:focus {
+  border-color: var(--roxo-claro);
+}
+
+.campo-senha {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.campo-senha input {
+  flex: 1;
+}
+
+.mostrar-senha {
+  padding: 0 12px;
+  background: var(--superficie);
+  color: var(--roxo-claro);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.mostrar-senha:hover {
+  border-color: var(--roxo-claro);
+}
+
+.lembrar-login {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 24px;
+  color: var(--secundario);
+  font-size: .85rem;
+  cursor: pointer;
+}
+
+.lembrar-login input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--roxo);
+}
+
+.botao-login {
+  width: 100%;
+}
+
+.retorno-login {
+  margin: 16px 0 0;
+  color: var(--ciano);
+  font-size: .85rem;
+  text-align: center;
+}
+
+.retorno-login:empty {
+  display: none;
+}
+
+.rodape-login {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.rodape-login p {
+  color: var(--secundario);
+  font-size: .78rem;
+  margin-bottom: 15px;
+}
+
+.rodape-login a {
+  color: var(--roxo-claro);
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.rodape-login a:hover {
+  text-decoration: underline;
+}
+
+.footer-login {
+  padding: 20px;
+  border-top: 1px solid var(--borda);
+  background: var(--fundo);
+  color: var(--secundario);
+  font-size: .8rem;
+  text-align: center;
+}
+
+body.contraste .area-login {
+  background: var(--fundo);
+}
+
+body.contraste .cartao-login {
+  box-shadow: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 576px) {
+  .area-login {
+    padding: 35px 15px;
+  }
+
+  .cartao-login {
+    padding: 26px 20px;
+    border-radius: 18px;
+  }
+
+  .cabecalho-login h1 {
+    font-size: 1.5rem;
+  }
+
+  .navegacao-login {
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .navegacao-login .marca {
+    font-size: 1.25rem;
+  }
+
+  .navegacao-login .acoes-menu {
+    gap: 4px;
+  }
+}
