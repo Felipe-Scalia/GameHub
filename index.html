@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="GameHub: descubra jogos, explore avaliações e organize sua biblioteca.">
+
   <title>GameHub | Descubra seu próximo jogo</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +16,9 @@
 </head>
 
 <body>
-  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+  <a class="pular-conteudo" href="#conteudo">
+    Pular para o conteúdo
+  </a>
 
   <header class="cabecalho">
     <nav class="container navegacao" aria-label="Menu principal">
@@ -24,9 +27,15 @@
         Game<span>Hub</span>
       </a>
 
-      <button class="menu-mobile" id="menuMobile" type="button"
-        aria-expanded="false" aria-controls="linksMenu"
-        aria-label="Abrir menu">☰</button>
+      <button
+        class="menu-mobile"
+        id="menuMobile"
+        type="button"
+        aria-expanded="false"
+        aria-controls="linksMenu"
+        aria-label="Abrir menu">
+        ☰
+      </button>
 
       <div class="links-menu" id="linksMenu">
         <a href="#inicio">Início</a>
@@ -37,91 +46,223 @@
       </div>
 
       <div class="acoes-menu">
-        <button id="diminuirFonte" class="botao-icone" type="button"
-          aria-label="Diminuir tamanho da fonte" title="Diminuir fonte">A−</button>
-        <button id="aumentarFonte" class="botao-icone" type="button"
-          aria-label="Aumentar tamanho da fonte" title="Aumentar fonte">A+</button>
-        <button id="altoContraste" class="botao-icone" type="button"
-          aria-pressed="false" title="Alternar alto contraste"
-          aria-label="Alternar alto contraste">◐</button>
-        <button id="botaoTema" class="botao-icone" type="button"
-          aria-label="Ativar modo claro" title="Alternar tema">☀</button>
+        <button
+          id="diminuirFonte"
+          class="botao-icone"
+          type="button"
+          aria-label="Diminuir tamanho da fonte"
+          title="Diminuir fonte">
+          A−
+        </button>
+
+        <button
+          id="aumentarFonte"
+          class="botao-icone"
+          type="button"
+          aria-label="Aumentar tamanho da fonte"
+          title="Aumentar fonte">
+          A+
+        </button>
+
+        <button
+          id="altoContraste"
+          class="botao-icone"
+          type="button"
+          aria-pressed="false"
+          title="Alternar alto contraste"
+          aria-label="Alternar alto contraste">
+          ◐
+        </button>
+
+        <button
+          id="botaoTema"
+          class="botao-icone"
+          type="button"
+          aria-label="Ativar modo claro"
+          title="Alternar tema">
+          ☀
+        </button>
       </div>
     </nav>
   </header>
 
   <main id="conteudo">
-    <section class="hero" id="inicio" aria-labelledby="tituloPrincipal">
+
+    <!-- HERO -->
+
+    <section
+      class="hero"
+      id="inicio"
+      aria-labelledby="tituloPrincipal">
+
       <div class="hero-imagem" id="heroImagem"></div>
       <div class="hero-sombra"></div>
 
       <div class="container hero-conteudo">
-        <span class="selo"><span class="ponto-vivo"></span> SEU UNIVERSO GAMER</span>
+        <span class="selo">
+          <span class="ponto-vivo"></span>
+          SEU UNIVERSO GAMER
+        </span>
+
         <h1 id="tituloPrincipal">
           Seu próximo jogo<br>
           <span>começa aqui.</span>
         </h1>
+
         <p>
           Explore mundos incríveis, encontre novas aventuras
           e descubra os jogos que merecem entrar na sua lista.
         </p>
+
         <div class="hero-botoes">
-          <a href="#catalogo" class="botao-principal">Explorar jogos <span aria-hidden="true">↗</span></a>
-          <a href="#biblioteca" class="botao-transparente">Minha biblioteca</a>
+          <a href="#catalogo" class="botao-principal">
+            Explorar jogos
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <a href="#biblioteca" class="botao-transparente">
+            Minha biblioteca
+          </a>
         </div>
-        <div class="hero-indicadores" id="heroIndicadores" aria-label="Jogos em destaque"></div>
+
+        <div
+          class="hero-indicadores"
+          id="heroIndicadores"
+          aria-label="Jogos em destaque">
+        </div>
       </div>
 
       <div class="container hero-navegacao">
-        <button id="heroAnterior" type="button" aria-label="Destaque anterior">←</button>
-        <button id="heroProximo" type="button" aria-label="Próximo destaque">→</button>
+        <button
+          id="heroAnterior"
+          type="button"
+          aria-label="Destaque anterior">
+          ←
+        </button>
+
+        <button
+          id="heroProximo"
+          type="button"
+          aria-label="Próximo destaque">
+          →
+        </button>
       </div>
     </section>
 
-    <section class="secao container" id="destaques" aria-labelledby="tituloDestaques">
+    <!-- JOGOS EM DESTAQUE -->
+
+    <section
+      class="secao container"
+      id="destaques"
+      aria-labelledby="tituloDestaques">
+
       <div class="cabecalho-secao">
         <div>
-          <span class="subtitulo">ESCOLHAS DO GAMEHUB</span>
-          <h2 id="tituloDestaques">Em destaque <span class="destaque-roxo">✦</span></h2>
+          <span class="subtitulo">
+            ESCOLHAS DO GAMEHUB
+          </span>
+
+          <h2 id="tituloDestaques">
+            Em destaque
+            <span class="destaque-roxo">✦</span>
+          </h2>
+
           <p>Alguns jogos que merecem sua atenção.</p>
         </div>
-        <a href="#catalogo" class="link-secao">Ver catálogo completo ↗</a>
+
+        <a href="#catalogo" class="link-secao">
+          Ver catálogo completo ↗
+        </a>
       </div>
 
-      <div class="row g-4" id="jogosDestaque" aria-live="polite">
-        <p class="texto-secundario">Carregando jogos em destaque...</p>
+      <div
+        class="row g-4"
+        id="jogosDestaque"
+        aria-live="polite">
+
+        <p class="texto-secundario">
+          Carregando jogos em destaque...
+        </p>
       </div>
     </section>
 
-    <section class="faixa-info" aria-label="Recursos do GameHub">
+    <!-- FAIXA DE RECURSOS -->
+
+    <section
+      class="faixa-info"
+      aria-label="Recursos do GameHub">
+
       <div class="container faixa-grid">
-        <div><span aria-hidden="true">✦</span><strong>Descubra</strong><small>Novos universos</small></div>
-        <div><span aria-hidden="true">♡</span><strong>Salve</strong><small>Seus favoritos</small></div>
-        <div><span aria-hidden="true">⚡</span><strong>Explore</strong><small>Jogos e avaliações</small></div>
+        <div>
+          <span aria-hidden="true">✦</span>
+          <strong>Descubra</strong>
+          <small>Novos universos</small>
+        </div>
+
+        <div>
+          <span aria-hidden="true">♡</span>
+          <strong>Salve</strong>
+          <small>Seus favoritos</small>
+        </div>
+
+        <div>
+          <span aria-hidden="true">⚡</span>
+          <strong>Explore</strong>
+          <small>Jogos e avaliações</small>
+        </div>
       </div>
     </section>
 
-    <section class="secao container" id="catalogo" aria-labelledby="tituloCatalogo">
+    <!-- CATÁLOGO -->
+
+    <section
+      class="secao container"
+      id="catalogo"
+      aria-labelledby="tituloCatalogo">
+
       <div class="cabecalho-secao">
         <div>
-          <span class="subtitulo">EXPLORE NOVOS MUNDOS</span>
-          <h2 id="tituloCatalogo">Catálogo de jogos</h2>
+          <span class="subtitulo">
+            EXPLORE NOVOS MUNDOS
+          </span>
+
+          <h2 id="tituloCatalogo">
+            Catálogo de jogos
+          </h2>
+
           <p>Encontre seu próximo jogo favorito.</p>
         </div>
-        <span class="contador" id="contadorJogos">Carregando...</span>
+
+        <span class="contador" id="contadorJogos">
+          Carregando...
+        </span>
       </div>
 
-      <form id="formPesquisa" class="painel-filtros" role="search">
+      <form
+        id="formPesquisa"
+        class="painel-filtros"
+        role="search">
+
         <div class="campo-pesquisa">
-          <label for="pesquisa" class="visually-hidden">Pesquisar jogos pelo nome</label>
+          <label for="pesquisa" class="visually-hidden">
+            Pesquisar jogos pelo nome
+          </label>
+
           <span aria-hidden="true">⌕</span>
-          <input id="pesquisa" type="search" placeholder="Pesquise um jogo..."
+
+          <input
+            id="pesquisa"
+            type="search"
+            placeholder="Pesquise um jogo..."
             autocomplete="off">
         </div>
 
         <div class="filtros">
           <div>
-            <label for="filtroGenero" class="visually-hidden">Filtrar por gênero</label>
+            <label for="filtroGenero" class="visually-hidden">
+              Filtrar por gênero
+            </label>
+
             <select id="filtroGenero">
               <option value="">Todos os gêneros</option>
               <option value="4">Ação</option>
@@ -137,7 +278,10 @@
           </div>
 
           <div>
-            <label for="filtroPlataforma" class="visually-hidden">Filtrar por plataforma</label>
+            <label for="filtroPlataforma" class="visually-hidden">
+              Filtrar por plataforma
+            </label>
+
             <select id="filtroPlataforma">
               <option value="">Todas as plataformas</option>
               <option value="4">PC</option>
@@ -150,7 +294,10 @@
           </div>
 
           <div>
-            <label for="ordenacao" class="visually-hidden">Ordenar jogos</label>
+            <label for="ordenacao" class="visually-hidden">
+              Ordenar jogos
+            </label>
+
             <select id="ordenacao">
               <option value="-added">Mais populares</option>
               <option value="-rating">Melhor avaliação</option>
@@ -159,33 +306,67 @@
             </select>
           </div>
 
-          <button class="botao-principal" type="submit">Buscar</button>
-          <button id="limparFiltros" class="botao-limpar" type="button">Limpar</button>
+          <button class="botao-principal" type="submit">
+            Buscar
+          </button>
+
+          <button
+            id="limparFiltros"
+            class="botao-limpar"
+            type="button">
+            Limpar
+          </button>
         </div>
       </form>
 
-      <div id="mensagemCatalogo" class="mensagem" role="status" aria-live="polite">
+      <div
+        id="mensagemCatalogo"
+        class="mensagem"
+        role="status"
+        aria-live="polite">
         Carregando catálogo...
       </div>
 
       <div class="row g-4" id="listaJogos"></div>
 
       <div class="carregar-mais">
-        <button id="botaoMais" class="botao-transparente" type="button" hidden>
+        <button
+          id="botaoMais"
+          class="botao-transparente"
+          type="button"
+          hidden>
           Carregar mais jogos ↓
         </button>
       </div>
     </section>
 
-    <section class="secao biblioteca-fundo" id="biblioteca" aria-labelledby="tituloBiblioteca">
+    <!-- BIBLIOTECA -->
+
+    <section
+      class="secao biblioteca-fundo"
+      id="biblioteca"
+      aria-labelledby="tituloBiblioteca">
+
       <div class="container">
         <div class="cabecalho-secao">
           <div>
-            <span class="subtitulo">SUA COLEÇÃO</span>
-            <h2 id="tituloBiblioteca">Minha biblioteca <span class="destaque-roxo">♡</span></h2>
-            <p>Seus jogos favoritos ficam salvos neste navegador.</p>
+            <span class="subtitulo">
+              SUA COLEÇÃO
+            </span>
+
+            <h2 id="tituloBiblioteca">
+              Minha biblioteca
+              <span class="destaque-roxo">♡</span>
+            </h2>
+
+            <p>
+              Seus jogos favoritos ficam salvos neste navegador.
+            </p>
           </div>
-          <span class="contador" id="contadorFavoritos">0 favoritos</span>
+
+          <span class="contador" id="contadorFavoritos">
+            0 favoritos
+          </span>
         </div>
 
         <div id="mensagemBiblioteca" class="mensagem">
@@ -194,82 +375,213 @@
 
         <div class="row g-4" id="listaFavoritos"></div>
 
-        <div class="sorteador">
-          <div>
-            <span class="subtitulo">NÃO SABE O QUE JOGAR?</span>
+        <!-- ROLETA DE JOGOS -->
+
+        <div class="sorteador roleta-gamehub">
+          <div class="roleta-cabecalho">
+            <span class="subtitulo">
+              NÃO SABE O QUE JOGAR?
+            </span>
+
             <h3>Deixe a sorte decidir! 🎲</h3>
-            <p>Sorteie um dos jogos que você salvou na biblioteca.</p>
-            <p id="resultadoSorteio" class="resultado-sorteio" aria-live="polite"></p>
+
+            <p>
+              Seu próximo jogo está a um giro de distância.
+            </p>
           </div>
-          <button id="botaoSortear" class="botao-principal" type="button">
-            Sortear um jogo
-          </button>
+
+          <div class="roleta-configuracao">
+            <label for="origemSorteio">
+              Sortear entre:
+            </label>
+
+            <select id="origemSorteio">
+              <option value="favoritos">
+                Meus favoritos
+              </option>
+
+              <option value="catalogo">
+                Catálogo com filtros
+              </option>
+
+              <option value="aleatorio">
+                Descoberta aleatória
+              </option>
+            </select>
+          </div>
+
+          <div
+            class="roleta-janela"
+            id="janelaRoleta"
+            aria-hidden="true">
+
+            <div class="roleta-marcador"></div>
+
+            <div class="roleta-trilho" id="trilhoRoleta">
+              <div class="roleta-placeholder">
+                🎮
+              </div>
+            </div>
+          </div>
+
+          <div class="roleta-acoes">
+            <button
+              id="botaoSortear"
+              class="botao-principal"
+              type="button">
+              🎲 Girar roleta
+            </button>
+
+            <label class="roleta-som">
+              <input type="checkbox" id="somRoleta">
+              Ativar som
+            </label>
+          </div>
+
+          <p
+            id="resultadoSorteio"
+            class="resultado-sorteio"
+            role="status"
+            aria-live="polite">
+            Escolha uma modalidade e gire a roleta.
+          </p>
+
+          <div
+            id="vencedorRoleta"
+            class="roleta-vencedor"
+            hidden>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="secao container" id="sobre" aria-labelledby="tituloSobre">
+    <!-- SOBRE -->
+
+    <section
+      class="secao container"
+      id="sobre"
+      aria-labelledby="tituloSobre">
+
       <div class="sobre-grid">
         <div>
-          <span class="subtitulo">SOBRE O PROJETO</span>
-          <h2 id="tituloSobre">Feito para quem ama jogar.</h2>
+          <span class="subtitulo">
+            SOBRE O PROJETO
+          </span>
+
+          <h2 id="tituloSobre">
+            Feito para quem ama jogar.
+          </h2>
+
           <p>
-            O GameHub é um projeto acadêmico de Desenvolvimento de Interfaces,
-            criado para facilitar a descoberta de jogos e a organização
-            de uma biblioteca pessoal.
+            O GameHub é um projeto acadêmico de Desenvolvimento
+            de Interfaces, criado para facilitar a descoberta
+            de jogos e a organização de uma biblioteca pessoal.
           </p>
+
           <p>
             As informações do catálogo são fornecidas pela
-            <a href="https://rawg.io/" target="_blank" rel="noopener noreferrer">RAWG</a>.
+            <a
+              href="https://rawg.io/"
+              target="_blank"
+              rel="noopener noreferrer">
+              RAWG
+            </a>.
             As notas dos usuários e do Metacritic são apresentadas
             separadamente quando disponíveis.
           </p>
         </div>
+
         <div class="sobre-card">
-          <span class="sobre-icone" aria-hidden="true">🎮</span>
+          <span class="sobre-icone" aria-hidden="true">
+            🎮
+          </span>
+
           <h3>Explore. Descubra. Jogue.</h3>
-          <p>Uma plataforma para encontrar sua próxima aventura.</p>
+
+          <p>
+            Uma plataforma para encontrar sua próxima aventura.
+          </p>
         </div>
       </div>
     </section>
 
-    <section class="secao contato-fundo" id="contato" aria-labelledby="tituloContato">
+    <!-- CONTATO -->
+
+    <section
+      class="secao contato-fundo"
+      id="contato"
+      aria-labelledby="tituloContato">
+
       <div class="container contato-grid">
         <div>
-          <span class="subtitulo">FALE COM A GENTE</span>
-          <h2 id="tituloContato">Tem alguma sugestão?</h2>
+          <span class="subtitulo">
+            FALE COM A GENTE
+          </span>
+
+          <h2 id="tituloContato">
+            Tem alguma sugestão?
+          </h2>
+
           <p>
             Conte o que você gostaria de ver no GameHub.
-            Este formulário é uma demonstração e ainda não envia mensagens.
+            Este formulário é uma demonstração e ainda
+            não envia mensagens.
           </p>
         </div>
 
         <form id="formContato" class="form-contato">
           <label for="nomeContato">Nome</label>
-          <input id="nomeContato" type="text" required maxlength="80"
+
+          <input
+            id="nomeContato"
+            type="text"
+            required
+            maxlength="80"
             placeholder="Seu nome">
 
           <label for="emailContato">E-mail</label>
-          <input id="emailContato" type="email" required
+
+          <input
+            id="emailContato"
+            type="email"
+            required
             placeholder="seuemail@exemplo.com">
 
           <label for="mensagemContato">Mensagem</label>
-          <textarea id="mensagemContato" rows="4" required maxlength="1000"
+
+          <textarea
+            id="mensagemContato"
+            rows="4"
+            required
+            maxlength="1000"
             placeholder="Escreva sua mensagem..."></textarea>
 
-          <button class="botao-principal" type="submit">Validar mensagem</button>
-          <p id="retornoContato" role="status" aria-live="polite"></p>
+          <button class="botao-principal" type="submit">
+            Validar mensagem
+          </button>
+
+          <p
+            id="retornoContato"
+            role="status"
+            aria-live="polite">
+          </p>
         </form>
       </div>
     </section>
   </main>
 
+  <!-- RODAPÉ -->
+
   <footer class="rodape">
     <div class="container rodape-grid">
       <div>
-        <a href="#inicio" class="marca">✦ Game<span>Hub</span></a>
+        <a href="#inicio" class="marca">
+          ✦ Game<span>Hub</span>
+        </a>
+
         <p>Descubra seu próximo jogo favorito.</p>
       </div>
+
       <div class="rodape-links">
         <a href="#catalogo">Catálogo</a>
         <a href="#biblioteca">Biblioteca</a>
@@ -277,21 +589,52 @@
         <a href="#contato">Contato</a>
       </div>
     </div>
+
     <div class="container rodape-final">
-      <small>© <span id="anoAtual"></span> GameHub — Projeto acadêmico.</small>
-      <small>Dados de jogos fornecidos por <a href="https://rawg.io/" target="_blank" rel="noopener noreferrer">RAWG</a>.</small>
+      <small>
+        © <span id="anoAtual"></span> GameHub — Projeto acadêmico.
+      </small>
+
+      <small>
+        Dados de jogos fornecidos por
+        <a
+          href="https://rawg.io/"
+          target="_blank"
+          rel="noopener noreferrer">
+          RAWG
+        </a>.
+      </small>
     </div>
   </footer>
 
-  <dialog id="modalJogo" class="modal-jogo" aria-labelledby="modalTitulo">
+  <!-- MODAL DE DETALHES -->
+
+  <dialog
+    id="modalJogo"
+    class="modal-jogo"
+    aria-labelledby="modalTitulo">
+
     <div class="modal-conteudo">
-      <button id="fecharModal" class="fechar-modal" type="button"
-        aria-label="Fechar detalhes">✕</button>
+      <button
+        id="fecharModal"
+        class="fechar-modal"
+        type="button"
+        aria-label="Fechar detalhes">
+        ✕
+      </button>
+
       <div id="modalCorpo"></div>
     </div>
   </dialog>
 
-  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+  <!-- NOTIFICAÇÕES -->
+
+  <div
+    id="aviso"
+    class="aviso"
+    role="status"
+    aria-live="polite">
+  </div>
 
   <script src="js/script.js"></script>
 </body>

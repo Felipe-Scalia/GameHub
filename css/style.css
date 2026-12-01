@@ -892,3 +892,308 @@ body.contraste .cartao-login {
     gap: 4px;
   }
 }
+
+/* ========================================
+   ROLETA GAMEHUB
+======================================== */
+
+.sorteador.roleta-gamehub {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+  min-width: 0;
+  gap: 24px;
+  padding: 36px;
+  background: linear-gradient(145deg, var(--cartao), var(--superficie));
+}
+
+.roleta-cabecalho h3 {
+  font-size: 1.8rem;
+  margin: 10px 0;
+}
+
+.roleta-configuracao,
+.roleta-acoes,
+.roleta-vencedor-meta,
+.roleta-vencedor-botoes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.roleta-configuracao label {
+  font-weight: 600;
+  color: var(--secundario);
+}
+
+.roleta-configuracao select {
+  padding: 12px 16px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--fundo);
+  color: var(--texto);
+  max-width: 100%;
+  cursor: pointer;
+}
+
+.roleta-janela {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-width: 0;
+  padding: 24px 0;
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+}
+
+.roleta-janela::before,
+.roleta-janela::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.roleta-janela::before {
+  left: 0;
+  background: linear-gradient(to right, var(--fundo), transparent);
+}
+
+.roleta-janela::after {
+  right: 0;
+  background: linear-gradient(to left, var(--fundo), transparent);
+}
+
+.roleta-marcador {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  background: var(--ciano);
+  box-shadow: 0 0 16px var(--ciano);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.roleta-marcador::before,
+.roleta-marcador::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+}
+
+.roleta-marcador::before {
+  top: 0;
+  border-top: 14px solid var(--ciano);
+}
+
+.roleta-marcador::after {
+  bottom: 0;
+  border-bottom: 14px solid var(--ciano);
+}
+
+.roleta-trilho {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  width: max-content;
+  will-change: transform;
+}
+
+.roleta-placeholder {
+  width: 100%;
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  font-size: 3rem;
+  opacity: .5;
+}
+
+.roleta-trilho:has(.roleta-placeholder) {
+  width: 100%;
+}
+
+.roleta-item {
+  flex: 0 0 190px;
+  width: 190px;
+  overflow: hidden;
+  background: var(--cartao);
+  border: 2px solid var(--borda);
+  border-radius: 12px;
+}
+
+.roleta-item img,
+.roleta-sem-imagem {
+  display: block;
+  width: 100%;
+  height: 125px;
+  object-fit: cover;
+}
+
+.roleta-sem-imagem {
+  display: grid;
+  place-items: center;
+  background: var(--superficie);
+  font-size: 2rem;
+}
+
+.roleta-item-nome {
+  padding: 12px 8px;
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--texto);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.roleta-item.selecionado {
+  border-color: var(--ciano);
+  box-shadow: 0 0 18px var(--ciano);
+}
+
+.roleta-acoes {
+  gap: 18px;
+}
+
+.roleta-acoes button {
+  min-width: min(210px, 100%);
+}
+
+.roleta-acoes button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.roleta-som {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secundario);
+  font-size: .85rem;
+  cursor: pointer;
+}
+
+.roleta-som input {
+  accent-color: var(--roxo);
+  width: 17px;
+  height: 17px;
+}
+
+.roleta-vencedor {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 2px solid var(--roxo-claro);
+  border-radius: 18px;
+  background: var(--cartao);
+  animation: revelarVencedor .5s ease both;
+}
+
+.roleta-vencedor[hidden] {
+  display: none !important;
+}
+
+.roleta-vencedor-capa {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.roleta-vencedor-conteudo {
+  padding: 28px 20px;
+}
+
+.roleta-vencedor-conteudo h4 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.roleta-premio {
+  color: var(--ciano);
+  font-weight: 800;
+  font-size: .8rem;
+  letter-spacing: 2px;
+}
+
+.roleta-vencedor-meta {
+  margin: 16px 0;
+  color: var(--secundario);
+  font-size: .9rem;
+}
+
+.roleta-vencedor-botoes {
+  margin-top: 24px;
+}
+
+@keyframes revelarVencedor {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 576px) {
+  .sorteador.roleta-gamehub {
+    padding: 24px 15px;
+    gap: 20px;
+  }
+
+  .roleta-cabecalho h3 {
+    font-size: 1.4rem;
+  }
+
+  .roleta-item {
+    flex-basis: 150px;
+    width: 150px;
+  }
+
+  .roleta-item img,
+  .roleta-sem-imagem {
+    height: 100px;
+  }
+
+  .roleta-vencedor-capa {
+    height: 180px;
+  }
+
+  .roleta-vencedor-conteudo h4 {
+    font-size: 1.3rem;
+  }
+
+  .roleta-configuracao select {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roleta-trilho {
+    transition: none !important;
+  }
+
+  .roleta-vencedor {
+    animation: none !important;
+  }
+}

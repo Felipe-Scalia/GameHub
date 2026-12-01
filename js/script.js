@@ -1,3 +1,4 @@
+
 const API_URL = "/api/games";
 const LIMITE_PAGINA = 12;
 
@@ -53,6 +54,7 @@ function escaparHTML(valor) {
 function imagemSegura(url) {
   try {
     const endereco = new URL(url);
+
     return ["https:", "http:"].includes(endereco.protocol)
       ? endereco.href
       : "";
@@ -64,6 +66,7 @@ function imagemSegura(url) {
 function mostrarAviso(texto) {
   aviso.textContent = texto;
   aviso.classList.add("visivel");
+
   clearTimeout(timerAviso);
 
   timerAviso = setTimeout(() => {
@@ -75,6 +78,10 @@ function configurarMensagem(elemento, texto, mostrar = true) {
   elemento.textContent = texto;
   elemento.hidden = !mostrar;
 }
+
+// ========================================
+// API RAWG
+// ========================================
 
 async function consultarAPI(caminho, parametros = {}, signal) {
   const url = new URL(API_URL, window.location.origin);
@@ -119,6 +126,10 @@ function guardarJogos(jogos) {
 function jogoFavorito(id) {
   return favoritos.some(jogo => Number(jogo.id) === Number(id));
 }
+
+// ========================================
+// CARTÕES DOS JOGOS
+// ========================================
 
 function criarCartao(jogo) {
   const id = Number(jogo.id);
@@ -170,11 +181,19 @@ function criarCartao(jogo) {
 
         <div class="conteudo-jogo">
           <h3>${nome}</h3>
-          <div class="meta-jogo">${ano} ${plataformas ? "• " + plataformas : ""}</div>
-          <div class="generos-jogo">${generos || "Gênero não informado"}</div>
+
+          <div class="meta-jogo">
+            ${ano} ${plataformas ? "• " + plataformas : ""}
+          </div>
+
+          <div class="generos-jogo">
+            ${generos || "Gênero não informado"}
+          </div>
 
           <div class="rodape-cartao">
-            <button class="ver-detalhes" type="button"
+            <button
+              class="ver-detalhes"
+              type="button"
               data-detalhes="${id}">
               Ver detalhes ↗
             </button>
@@ -186,13 +205,19 @@ function criarCartao(jogo) {
 }
 
 function adicionarCartoes(elemento, jogos, substituir = false) {
-  if (substituir) elemento.innerHTML = "";
+  if (substituir) {
+    elemento.innerHTML = "";
+  }
 
   elemento.insertAdjacentHTML(
     "beforeend",
     jogos.map(criarCartao).join("")
   );
 }
+
+// ========================================
+// CATÁLOGO E FILTROS
+// ========================================
 
 function parametrosCatalogo(pagina) {
   return {
@@ -209,6 +234,7 @@ async function carregarCatalogo(reiniciar = false) {
   if (reiniciar) {
     numeroBusca++;
     controleRequisicao?.abort();
+
     paginaAtual = 1;
     proximaPagina = null;
     listaJogos.innerHTML = "";
@@ -218,6 +244,7 @@ async function carregarCatalogo(reiniciar = false) {
 
   const buscaAtual = numeroBusca;
   const controlador = new AbortController();
+
   controleRequisicao = controlador;
   carregando = true;
   botaoMais.hidden = true;
@@ -237,38 +264,39 @@ async function carregarCatalogo(reiniciar = false) {
     if (buscaAtual !== numeroBusca) return;
 
     const jogos = dados.results || [];
+
     guardarJogos(jogos);
     adicionarCartoes(listaJogos, jogos);
 
-  const quantidade =
-    listaJogos.querySelectorAll(".col").length;
-  
-  contadorJogos.textContent = "Catálogo filtrado";
-
+    contadorJogos.textContent = "Catálogo filtrado";
     proximaPagina = dados.next;
+
     paginaAtual++;
 
     if (jogos.length === 0 && proximaPagina) {
       configurarMensagem(
-      mensagemCatalogo,
-      "Nenhum jogo disponível nesta página. Carregue mais resultados."
+        mensagemCatalogo,
+        "Nenhum jogo disponível nesta página. Carregue mais resultados."
       );
     } else if (jogos.length === 0 && paginaAtual === 2) {
       configurarMensagem(
         mensagemCatalogo,
         "Nenhum jogo encontrado. Experimente outros filtros."
       );
-  } else {
-    configurarMensagem(mensagemCatalogo, "", false);
-  }
+    } else {
+      configurarMensagem(mensagemCatalogo, "", false);
+    }
 
     botaoMais.hidden = !proximaPagina;
+
   } catch (erro) {
     if (erro.name === "AbortError") return;
     if (buscaAtual !== numeroBusca) return;
 
     configurarMensagem(mensagemCatalogo, erro.message);
+
     contadorJogos.textContent = "Catálogo indisponível";
+
   } finally {
     if (buscaAtual === numeroBusca) {
       carregando = false;
@@ -290,6 +318,7 @@ document.getElementById("limparFiltros").addEventListener("click", () => {
   filtroGenero.value = "";
   filtroPlataforma.value = "";
   ordenacao.value = "-added";
+
   carregarCatalogo(true);
 });
 
@@ -299,8 +328,15 @@ let timerPesquisa;
 
 pesquisa.addEventListener("input", () => {
   clearTimeout(timerPesquisa);
-  timerPesquisa = setTimeout(() => carregarCatalogo(true), 500);
+
+  timerPesquisa = setTimeout(() => {
+    carregarCatalogo(true);
+  }, 500);
 });
+
+// ========================================
+// DESTAQUES E CARROSSEL
+// ========================================
 
 async function carregarDestaques() {
   try {
@@ -310,8 +346,8 @@ async function carregarDestaques() {
     });
 
     destaques = dados.results || [];
-    guardarJogos(destaques);
 
+    guardarJogos(destaques);
     adicionarCartoes(jogosDestaque, destaques, true);
 
     if (destaques.length > 0) {
@@ -319,11 +355,15 @@ async function carregarDestaques() {
     } else {
       jogosDestaque.textContent = "Nenhum destaque disponível.";
     }
+
   } catch (erro) {
     jogosDestaque.innerHTML = "";
+
     const mensagem = document.createElement("p");
+
     mensagem.className = "texto-secundario";
     mensagem.textContent = erro.message;
+
     jogosDestaque.appendChild(mensagem);
   }
 }
@@ -338,18 +378,30 @@ function atualizarHero() {
     imagem ? `url("${imagem}")` : "none";
 
   const indicadores = document.getElementById("heroIndicadores");
+
   indicadores.innerHTML = "";
 
   destaques.forEach((item, indice) => {
     const botao = document.createElement("button");
+
     botao.type = "button";
     botao.className = indice === destaqueAtual ? "ativo" : "";
-    botao.setAttribute("aria-label", `Mostrar destaque ${indice + 1}: ${item.name}`);
-    botao.setAttribute("aria-pressed", String(indice === destaqueAtual));
+
+    botao.setAttribute(
+      "aria-label",
+      `Mostrar destaque ${indice + 1}: ${item.name}`
+    );
+
+    botao.setAttribute(
+      "aria-pressed",
+      String(indice === destaqueAtual)
+    );
+
     botao.addEventListener("click", () => {
       destaqueAtual = indice;
       atualizarHero();
     });
+
     indicadores.appendChild(botao);
   });
 }
@@ -369,15 +421,24 @@ document.getElementById("heroAnterior")
 document.getElementById("heroProximo")
   .addEventListener("click", () => mudarDestaque(1));
 
+// ========================================
+// FAVORITOS E BIBLIOTECA
+// ========================================
+
 function salvarFavoritos() {
   try {
     localStorage.setItem(
       "gamehub-favoritos",
       JSON.stringify(favoritos)
     );
+
     return true;
+
   } catch {
-    mostrarAviso("Não foi possível salvar os favoritos neste navegador.");
+    mostrarAviso(
+      "Não foi possível salvar os favoritos neste navegador."
+    );
+
     return false;
   }
 }
@@ -389,6 +450,7 @@ function alternarFavorito(id) {
 
   if (indice !== -1) {
     const anterior = [...favoritos];
+
     favoritos.splice(indice, 1);
 
     if (!salvarFavoritos()) {
@@ -397,6 +459,7 @@ function alternarFavorito(id) {
     }
 
     mostrarAviso("Jogo removido dos favoritos.");
+
   } else {
     const jogo = jogosConhecidos.get(Number(id));
 
@@ -427,7 +490,9 @@ function atualizarBotoesFavoritos() {
 
     botao.classList.toggle("ativo", ativo);
     botao.textContent = ativo ? "♥" : "♡";
+
     botao.setAttribute("aria-pressed", String(ativo));
+
     botao.setAttribute(
       "aria-label",
       `${ativo ? "Remover" : "Adicionar"} ${nome} ${ativo ? "dos" : "aos"} favoritos`
@@ -437,8 +502,8 @@ function atualizarBotoesFavoritos() {
 
 function atualizarBiblioteca() {
   listaFavoritos.innerHTML = "";
-  guardarJogos(favoritos);
 
+  guardarJogos(favoritos);
   adicionarCartoes(listaFavoritos, favoritos);
 
   contadorFavoritos.textContent =
@@ -449,25 +514,364 @@ function atualizarBiblioteca() {
     "Você ainda não adicionou jogos. Explore o catálogo e clique no coração!",
     favoritos.length === 0
   );
+}
 
-  if (favoritos.length === 0) {
-    document.getElementById("resultadoSorteio").textContent = "";
+// ========================================
+// ROLETA GAMEHUB
+// ========================================
+
+const botaoSortear = document.getElementById("botaoSortear");
+const origemSorteio = document.getElementById("origemSorteio");
+const janelaRoleta = document.getElementById("janelaRoleta");
+const trilhoRoleta = document.getElementById("trilhoRoleta");
+const resultadoSorteio = document.getElementById("resultadoSorteio");
+const vencedorRoleta = document.getElementById("vencedorRoleta");
+const somRoleta = document.getElementById("somRoleta");
+
+let roletaGirando = false;
+let contextoAudio;
+
+function escolherAleatorio(lista) {
+  return lista[Math.floor(Math.random() * lista.length)];
+}
+
+async function buscarJogosRoleta() {
+  let jogos = [];
+
+  if (origemSorteio.value === "favoritos") {
+    if (!favoritos.length) {
+      throw new Error(
+        "Adicione jogos aos favoritos antes de girar."
+      );
+    }
+
+    const salvos = [...favoritos];
+
+    for (let i = 0; i < salvos.length; i += 5) {
+      const respostas = await Promise.allSettled(
+        salvos.slice(i, i + 5).map(jogo =>
+          consultarAPI(`/games/${Number(jogo.id)}`)
+        )
+      );
+
+      jogos.push(
+        ...respostas
+          .filter(resposta => resposta.status === "fulfilled")
+          .map(resposta => resposta.value)
+      );
+    }
+
+  } else {
+    const parametros = origemSorteio.value === "catalogo"
+      ? {
+          ...parametrosCatalogo(1),
+          page_size: 40
+        }
+      : {
+          page: 1 + Math.floor(Math.random() * 50),
+          page_size: 40,
+          ordering: "-added"
+        };
+
+    const dados = await consultarAPI("/games", parametros);
+
+    jogos = dados.results || [];
+  }
+
+  return [
+    ...new Map(
+      jogos
+        .filter(jogo => jogo && jogo.id)
+        .map(jogo => [Number(jogo.id), jogo])
+    ).values()
+  ];
+}
+
+function criarItemRoleta(jogo) {
+  const imagem = imagemSegura(jogo.background_image);
+
+  return `
+    <div class="roleta-item">
+      ${imagem
+        ? `<img
+            src="${escaparHTML(imagem)}"
+            alt=""
+            draggable="false">`
+        : `<div class="roleta-sem-imagem">🎮</div>`
+      }
+
+      <div class="roleta-item-nome">
+        ${escaparHTML(jogo.name)}
+      </div>
+    </div>
+  `;
+}
+
+// ========================================
+// EFEITOS SONOROS DA ROLETA
+// ========================================
+
+function tocarSomRoleta(frequencia, duracao = .05) {
+  if (!somRoleta.checked || !contextoAudio) return;
+
+  try {
+    const oscilador = contextoAudio.createOscillator();
+    const volume = contextoAudio.createGain();
+    const agora = contextoAudio.currentTime;
+
+    oscilador.frequency.value = frequencia;
+
+    volume.gain.setValueAtTime(.045, agora);
+
+    volume.gain.exponentialRampToValueAtTime(
+      .001,
+      agora + duracao
+    );
+
+    oscilador.connect(volume);
+    volume.connect(contextoAudio.destination);
+
+    oscilador.start(agora);
+    oscilador.stop(agora + duracao);
+
+  } catch {}
+}
+
+// ========================================
+// POSICIONAMENTO DA ROLETA
+// ========================================
+
+function centralizarRoleta(cartao) {
+  const destino =
+    cartao.offsetLeft +
+    cartao.offsetWidth / 2 -
+    janelaRoleta.clientWidth / 2;
+
+  trilhoRoleta.style.transform =
+    `translateX(${-destino}px)`;
+}
+
+// ========================================
+// CARTÃO DO JOGO VENCEDOR
+// ========================================
+
+function mostrarVencedorRoleta(jogo) {
+  const id = Number(jogo.id);
+  const nome = escaparHTML(jogo.name);
+  const imagem = imagemSegura(jogo.background_image);
+  const nota = Number(jogo.rating);
+
+  const generos = (jogo.genres || [])
+    .slice(0, 3)
+    .map(genero => escaparHTML(genero.name))
+    .join(" • ");
+
+  const plataformas = (jogo.parent_platforms || [])
+    .slice(0, 4)
+    .map(item => escaparHTML(item.platform?.name))
+    .join(" • ");
+
+  vencedorRoleta.innerHTML = `
+    ${imagem
+      ? `<img
+          class="roleta-vencedor-capa"
+          src="${escaparHTML(imagem)}"
+          alt="Imagem de ${nome}">`
+      : `<div class="roleta-sem-imagem">🎮</div>`
+    }
+
+    <div class="roleta-vencedor-conteudo">
+      <span class="roleta-premio">
+        🏆 SEU PRÓXIMO JOGO
+      </span>
+
+      <h4>${nome}</h4>
+
+      <div class="roleta-vencedor-meta">
+        <span>
+          ★ ${nota ? nota.toFixed(1) + "/5" : "Sem nota"}
+        </span>
+
+        <span>
+          ${generos || "Gênero não informado"}
+        </span>
+      </div>
+
+      <p>
+        ${plataformas || "Plataformas não informadas"}
+      </p>
+
+      <div class="roleta-vencedor-botoes">
+        <button
+          class="botao-principal"
+          type="button"
+          data-detalhes="${id}">
+          Ver detalhes ↗
+        </button>
+
+        <button
+          class="botao-transparente"
+          type="button"
+          data-favorito="${id}">
+          ♡
+        </button>
+      </div>
+    </div>
+  `;
+
+  atualizarBotoesFavoritos();
+
+  vencedorRoleta.hidden = false;
+
+  resultadoSorteio.textContent =
+    `Seu próximo jogo é: ${jogo.name}!`;
+}
+
+// ========================================
+// ANIMAÇÃO DA ROLETA
+// ========================================
+
+async function girarRoleta() {
+  if (roletaGirando) return;
+
+  roletaGirando = true;
+
+  botaoSortear.disabled = true;
+  origemSorteio.disabled = true;
+
+  botaoSortear.textContent = "Buscando jogos...";
+  resultadoSorteio.textContent = "Preparando a roleta...";
+
+  vencedorRoleta.hidden = true;
+
+  let timerSom;
+
+  if (somRoleta.checked) {
+    try {
+      const Audio =
+        window.AudioContext ||
+        window.webkitAudioContext;
+
+      if (Audio) {
+        contextoAudio ||= new Audio();
+
+        contextoAudio.resume().catch(() => {});
+      }
+
+    } catch {}
+  }
+
+  try {
+    const jogos = await buscarJogosRoleta();
+
+    if (!jogos.length) {
+      throw new Error(
+        "Nenhum jogo disponível. Experimente outra modalidade."
+      );
+    }
+
+    guardarJogos(jogos);
+
+    const vencedor = escolherAleatorio(jogos);
+
+    const sequencia = Array.from(
+      { length: 65 },
+      () => escolherAleatorio(jogos)
+    );
+
+    sequencia[55] = vencedor;
+
+    trilhoRoleta.style.transition = "none";
+    trilhoRoleta.style.transform = "translateX(0px)";
+
+    trilhoRoleta.innerHTML =
+      sequencia.map(criarItemRoleta).join("");
+
+    const cartao = trilhoRoleta.children[55];
+
+    const reduzido = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    botaoSortear.textContent = "Girando...";
+
+    resultadoSorteio.textContent =
+      "A sorte está decidindo...";
+
+    if (!reduzido) {
+      trilhoRoleta.getBoundingClientRect();
+
+      trilhoRoleta.style.transition =
+        "transform 4500ms cubic-bezier(.08,.65,.12,1)";
+
+      centralizarRoleta(cartao);
+
+      const inicio = performance.now();
+
+      function emitirSom() {
+        const progresso =
+          (performance.now() - inicio) / 4500;
+
+        if (progresso >= 1) return;
+
+        tocarSomRoleta(420);
+
+        timerSom = setTimeout(
+          emitirSom,
+          65 + 380 * progresso ** 3
+        );
+      }
+
+      if (somRoleta.checked) {
+        emitirSom();
+      }
+
+      await new Promise(resolve => {
+        setTimeout(resolve, 4600);
+      });
+    }
+
+    trilhoRoleta.style.transition = "none";
+
+    centralizarRoleta(cartao);
+
+    cartao.classList.add("selecionado");
+
+    mostrarVencedorRoleta(vencedor);
+
+    tocarSomRoleta(880, .3);
+
+  } catch (erro) {
+    resultadoSorteio.textContent =
+      erro.message || "Não foi possível realizar o sorteio.";
+
+  } finally {
+    clearTimeout(timerSom);
+
+    roletaGirando = false;
+
+    botaoSortear.disabled = false;
+    origemSorteio.disabled = false;
+
+    botaoSortear.textContent = "🎲 Girar novamente";
   }
 }
 
-document.getElementById("botaoSortear").addEventListener("click", () => {
-  const resultado = document.getElementById("resultadoSorteio");
+botaoSortear.addEventListener("click", girarRoleta);
 
-  if (favoritos.length === 0) {
-    resultado.textContent = "Adicione jogos à biblioteca antes de sortear.";
-    return;
+window.addEventListener("resize", () => {
+  if (roletaGirando) return;
+
+  const cartao = trilhoRoleta.querySelector(".selecionado");
+
+  if (cartao) {
+    centralizarRoleta(cartao);
   }
-
-  const indice = Math.floor(Math.random() * favoritos.length);
-  const sorteado = favoritos[indice];
-
-  resultado.textContent = `Seu próximo jogo é: ${sorteado.name}!`;
 });
+
+// ========================================
+// MODAL DE DETALHES
+// ========================================
 
 async function abrirDetalhes(id) {
   const jogo = jogosConhecidos.get(Number(id));
@@ -476,12 +880,17 @@ async function abrirDetalhes(id) {
 
   modalCorpo.innerHTML = `
     <div class="modal-texto">
-      <h2 id="modalTitulo">${escaparHTML(jogo.name)}</h2>
+      <h2 id="modalTitulo">
+        ${escaparHTML(jogo.name)}
+      </h2>
+
       <p>Carregando detalhes...</p>
     </div>
   `;
 
-  if (!modalJogo.open) modalJogo.showModal();
+  if (!modalJogo.open) {
+    modalJogo.showModal();
+  }
 
   try {
     const detalhes = await consultarAPI(`/games/${id}`);
@@ -493,15 +902,19 @@ async function abrirDetalhes(id) {
     );
 
     const generos = (detalhes.genres || [])
-      .map(g => g.name).join(", ") || "Não informado";
+      .map(genero => genero.name)
+      .join(", ") || "Não informado";
 
     const plataformas = (detalhes.platforms || [])
-      .map(p => p.platform.name).join(", ") || "Não informadas";
+      .map(item => item.platform.name)
+      .join(", ") || "Não informadas";
 
     const desenvolvedores = (detalhes.developers || [])
-      .map(d => d.name).join(", ") || "Não informados";
+      .map(desenvolvedor => desenvolvedor.name)
+      .join(", ") || "Não informados";
 
-    const descricao = detalhes.description_raw ||
+    const descricao =
+      detalhes.description_raw ||
       "Descrição não disponível em texto simples.";
 
     const notaRAWG = detalhes.rating
@@ -514,64 +927,116 @@ async function abrirDetalhes(id) {
 
     modalCorpo.innerHTML = `
       ${imagem
-        ? `<img class="modal-capa" src="${escaparHTML(imagem)}"
-             alt="Imagem de ${escaparHTML(detalhes.name)}">`
+        ? `<img
+            class="modal-capa"
+            src="${escaparHTML(imagem)}"
+            alt="Imagem de ${escaparHTML(detalhes.name)}">`
         : ""
       }
 
       <div class="modal-texto">
-        <span class="subtitulo">DETALHES DO JOGO</span>
-        <h2 id="modalTitulo">${escaparHTML(detalhes.name)}</h2>
+        <span class="subtitulo">
+          DETALHES DO JOGO
+        </span>
+
+        <h2 id="modalTitulo">
+          ${escaparHTML(detalhes.name)}
+        </h2>
 
         <div class="modal-dados">
-          <span>★ RAWG: ${escaparHTML(notaRAWG)}</span>
-          <span>Metacritic: ${escaparHTML(notaMetacritic)}</span>
-          <span>Lançamento: ${escaparHTML(detalhes.released || "Não informado")}</span>
+          <span>
+            ★ RAWG: ${escaparHTML(notaRAWG)}
+          </span>
+
+          <span>
+            Metacritic: ${escaparHTML(notaMetacritic)}
+          </span>
+
+          <span>
+            Lançamento: ${escaparHTML(detalhes.released || "Não informado")}
+          </span>
         </div>
 
-        <p><strong>Gêneros:</strong> ${escaparHTML(generos)}</p>
-        <p><strong>Plataformas:</strong> ${escaparHTML(plataformas)}</p>
-        <p><strong>Desenvolvedores:</strong> ${escaparHTML(desenvolvedores)}</p>
-        <p>${escaparHTML(descricao)}</p>
+        <p>
+          <strong>Gêneros:</strong>
+          ${escaparHTML(generos)}
+        </p>
 
-        <a class="botao-principal" href="https://rawg.io/games/${encodeURIComponent(detalhes.slug)}"
-          target="_blank" rel="noopener noreferrer">
+        <p>
+          <strong>Plataformas:</strong>
+          ${escaparHTML(plataformas)}
+        </p>
+
+        <p>
+          <strong>Desenvolvedores:</strong>
+          ${escaparHTML(desenvolvedores)}
+        </p>
+
+        <p>
+          ${escaparHTML(descricao)}
+        </p>
+
+        <a
+          class="botao-principal"
+          href="https://rawg.io/games/${encodeURIComponent(detalhes.slug)}"
+          target="_blank"
+          rel="noopener noreferrer">
           Ver na RAWG ↗
         </a>
       </div>
     `;
+
   } catch (erro) {
     if (!modalJogo.open) return;
 
     modalCorpo.innerHTML = `
       <div class="modal-texto">
-        <h2 id="modalTitulo">Erro ao carregar detalhes</h2>
-        <p>${escaparHTML(erro.message)}</p>
+        <h2 id="modalTitulo">
+          Erro ao carregar detalhes
+        </h2>
+
+        <p>
+          ${escaparHTML(erro.message)}
+        </p>
       </div>
     `;
   }
 }
 
-document.getElementById("fecharModal").addEventListener("click", () => {
-  modalJogo.close();
-});
+document.getElementById("fecharModal")
+  .addEventListener("click", () => {
+    modalJogo.close();
+  });
 
 modalJogo.addEventListener("click", evento => {
-  if (evento.target === modalJogo) modalJogo.close();
+  if (evento.target === modalJogo) {
+    modalJogo.close();
+  }
 });
 
 document.addEventListener("click", evento => {
-  const botaoFavorito = evento.target.closest("[data-favorito]");
-  const botaoDetalhes = evento.target.closest("[data-detalhes]");
+  const botaoFavorito =
+    evento.target.closest("[data-favorito]");
+
+  const botaoDetalhes =
+    evento.target.closest("[data-detalhes]");
 
   if (botaoFavorito) {
-    alternarFavorito(Number(botaoFavorito.dataset.favorito));
+    alternarFavorito(
+      Number(botaoFavorito.dataset.favorito)
+    );
   }
 
   if (botaoDetalhes) {
-    abrirDetalhes(Number(botaoDetalhes.dataset.detalhes));
+    abrirDetalhes(
+      Number(botaoDetalhes.dataset.detalhes)
+    );
   }
 });
+
+// ========================================
+// TEMA CLARO E ESCURO
+// ========================================
 
 const botaoTema = document.getElementById("botaoTema");
 const botaoContraste = document.getElementById("altoContraste");
@@ -580,6 +1045,7 @@ function aplicarTema() {
   const claro = document.body.classList.contains("claro");
 
   botaoTema.textContent = claro ? "☾" : "☀";
+
   botaoTema.setAttribute(
     "aria-label",
     claro ? "Ativar modo escuro" : "Ativar modo claro"
@@ -592,8 +1058,15 @@ function recuperarPreferencias() {
     const contraste = localStorage.getItem("gamehub-contraste");
     const fonte = Number(localStorage.getItem("gamehub-fonte")) || 1;
 
-    document.body.classList.toggle("claro", tema === "claro");
-    document.body.classList.toggle("contraste", contraste === "sim");
+    document.body.classList.toggle(
+      "claro",
+      tema === "claro"
+    );
+
+    document.body.classList.toggle(
+      "contraste",
+      contraste === "sim"
+    );
 
     botaoContraste.setAttribute(
       "aria-pressed",
@@ -604,6 +1077,7 @@ function recuperarPreferencias() {
       "--escala-fonte",
       String(Math.min(1.4, Math.max(.9, fonte)))
     );
+
   } catch {
     // O site continua funcionando mesmo sem armazenamento.
   }
@@ -613,24 +1087,44 @@ function recuperarPreferencias() {
 
 botaoTema.addEventListener("click", () => {
   document.body.classList.toggle("claro");
+
   aplicarTema();
 
   try {
     localStorage.setItem(
       "gamehub-tema",
-      document.body.classList.contains("claro") ? "claro" : "escuro"
+      document.body.classList.contains("claro")
+        ? "claro"
+        : "escuro"
     );
+
   } catch {}
 });
+
+// ========================================
+// ALTO CONTRASTE
+// ========================================
 
 botaoContraste.addEventListener("click", () => {
   const ativo = document.body.classList.toggle("contraste");
-  botaoContraste.setAttribute("aria-pressed", String(ativo));
+
+  botaoContraste.setAttribute(
+    "aria-pressed",
+    String(ativo)
+  );
 
   try {
-    localStorage.setItem("gamehub-contraste", ativo ? "sim" : "nao");
+    localStorage.setItem(
+      "gamehub-contraste",
+      ativo ? "sim" : "nao"
+    );
+
   } catch {}
 });
+
+// ========================================
+// TAMANHO DA FONTE
+// ========================================
 
 function mudarFonte(diferenca) {
   const atual = parseFloat(
@@ -638,8 +1132,13 @@ function mudarFonte(diferenca) {
       .getPropertyValue("--escala-fonte")
   ) || 1;
 
-  const novo = Math.min(1.4, Math.max(.9, atual + diferenca));
-  const arredondado = Math.round(novo * 100) / 100;
+  const novo = Math.min(
+    1.4,
+    Math.max(.9, atual + diferenca)
+  );
+
+  const arredondado =
+    Math.round(novo * 100) / 100;
 
   document.documentElement.style.setProperty(
     "--escala-fonte",
@@ -647,10 +1146,16 @@ function mudarFonte(diferenca) {
   );
 
   try {
-    localStorage.setItem("gamehub-fonte", arredondado);
+    localStorage.setItem(
+      "gamehub-fonte",
+      arredondado
+    );
+
   } catch {}
 
-  mostrarAviso(`Tamanho da fonte: ${Math.round(arredondado * 100)}%`);
+  mostrarAviso(
+    `Tamanho da fonte: ${Math.round(arredondado * 100)}%`
+  );
 }
 
 document.getElementById("aumentarFonte")
@@ -659,12 +1164,21 @@ document.getElementById("aumentarFonte")
 document.getElementById("diminuirFonte")
   .addEventListener("click", () => mudarFonte(-.1));
 
+// ========================================
+// MENU RESPONSIVO
+// ========================================
+
 const menuMobile = document.getElementById("menuMobile");
 const linksMenu = document.getElementById("linksMenu");
 
 menuMobile.addEventListener("click", () => {
   const aberto = linksMenu.classList.toggle("aberto");
-  menuMobile.setAttribute("aria-expanded", String(aberto));
+
+  menuMobile.setAttribute(
+    "aria-expanded",
+    String(aberto)
+  );
+
   menuMobile.setAttribute(
     "aria-label",
     aberto ? "Fechar menu" : "Abrir menu"
@@ -674,23 +1188,40 @@ menuMobile.addEventListener("click", () => {
 linksMenu.querySelectorAll("a").forEach(link => {
   link.addEventListener("click", () => {
     linksMenu.classList.remove("aberto");
-    menuMobile.setAttribute("aria-expanded", "false");
-    menuMobile.setAttribute("aria-label", "Abrir menu");
+
+    menuMobile.setAttribute(
+      "aria-expanded",
+      "false"
+    );
+
+    menuMobile.setAttribute(
+      "aria-label",
+      "Abrir menu"
+    );
   });
 });
 
-document.getElementById("formContato").addEventListener("submit", evento => {
-  evento.preventDefault();
+// ========================================
+// FORMULÁRIO DE CONTATO
+// ========================================
 
-  const formulario = evento.currentTarget;
+document.getElementById("formContato")
+  .addEventListener("submit", evento => {
+    evento.preventDefault();
 
-  if (!formulario.reportValidity()) return;
+    const formulario = evento.currentTarget;
 
-  document.getElementById("retornoContato").textContent =
-    "Mensagem validada! O envio ainda não está disponível nesta versão.";
+    if (!formulario.reportValidity()) return;
 
-  formulario.reset();
-});
+    document.getElementById("retornoContato").textContent =
+      "Mensagem validada! O envio ainda não está disponível nesta versão.";
+
+    formulario.reset();
+  });
+
+// ========================================
+// INICIALIZAÇÃO DO GAMEHUB
+// ========================================
 
 async function iniciarGameHub() {
   document.getElementById("anoAtual").textContent =
